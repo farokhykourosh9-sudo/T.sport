@@ -342,6 +342,7 @@
     'کفش': ['کفش ورزشی', 'کفش رانینگ', 'کفش بسکتبال']
   };
 
+  // ★★★ دیتابیس محصولات اصلاح شد ★★★
   const PRODUCTS = [
     { id: 'P1', cat: 'بدنسازی', subCat: 'قمقمه', name: 'قمقمه', specs: ' محکم و مطمعن قیمت عمده 300,000', price: 350000, image: 'https://uploadkon.ir/uploads/3c8328_26IMG-20261128-205116-653.jpg', requiresSize: false },
     { id: 'P2', cat: 'بدنسازی', subCat: 'دستکش بدنسازی', name: 'دستکش بدنسازی', specs: 'محکم و با دوام', price: 1280000, image: 'https://uploadkon.ir/uploads/a7c628_26IMG-20261128-205117-662.jpg', requiresSize: false, customSizes: ['S', 'M', 'L', 'XL'] },
@@ -350,9 +351,9 @@
     { id: 'P5', cat: 'کفش', subCat: 'کفش ورزشی', name: 'کفش های نایک با تنوع مدل و سایزبندی', specs: 'استاندارد', price: 6550000, image: 'https://uploadkon.ir/uploads/53de28_26IMG-20261128-205114-684.jpg', requiresSize: false },
     { id: 'P6', cat: 'کفش', subCat: 'کفش ورزشی', name: 'کفش های نایک با تنوع مدل و سایزبندی', specs: 'استاندارد', price: 6550000, image: 'https://uploadkon.ir/uploads/748928_26IMG-20261128-205114-252.jpg', requiresSize: false },
     { id: 'P7', cat: 'کفش', subCat: 'کفش ورزشی', name: 'کفش های نایک با تنوع مدل و سایزبندی', specs: 'استاندارد', price: 6550000, image: 'https://uploadkon.ir/uploads/565528_26IMG-20261128-205113-976.jpg', requiresSize: false },
-    { id: 'P8', cat: 'بدنسازی', subCat: 'کیف', name: ' ساک و کوله ورزشی', specs: 'ساک ورزشی با قابلیت تبدیل به کوله ، رنگ بندی پاستیلی ، مجهز به هواکش و دارای تفکیک بندی ویژه کفش', price: 4200000, image: 'https://uploadkon.ir/uploads/b52e28_26IMG-20261128-230842-545.jpg', requiresSize: false },
+    { id: 'P8', cat: 'بدنسازی', subCat: 'کیف', name: ' ساک و کوله ورزشی', specs: 'ساک ورزشی با قابلیت تبدیل به کوله ، رنگ بندی پاستیلی ، مجهز به هواکش و دارای تفکیک بندی ویژه کفش', price: 4200000, image: 'https://uploadkon.ir/uploads/b52e28_26IMG-20261128-230842-545.jpg', requiresSize: false, customColors: ['مشکی', 'پاستیلی', 'سفید', 'خاکستری'] },
     { id: 'P9', cat: 'زمستونی', subCat: 'کاپشن', name: 'کاپشن ', specs: 'کاپشن بارونی و ضد اب', price:7800000, image: 'https://uploadkon.ir/uploads/c67328_26IMG-20261128-230842-841.jpg', requiresSize: true },
-    { id: 'P10', cat: 'بدنسازی', subCat: 'کیف', name: 'ساک ورزشی', specs: 'محکم و قابل اعتماد', price: 1960000, image: 'https://uploadkon.ir/uploads/618428_26IMG-20261128-230842-181.jpg', requiresSize: false, customColors: ['صورتی', 'خاکستری'] },
+    { id: 'P10', cat: 'بدنسازی', subCat: 'کیف', name: 'ساک ورزشی', specs: 'محکم و قابل اعتماد', price: 1960000, image: 'https://uploadkon.ir/uploads/618428_26IMG-20261128-230842-181.jpg', requiresSize: false },
     { id: 'P11', cat: 'بدنسازی', subCat: 'دستکش', name: 'دستکش ورزشی و بدنسازی', specs: 'محکم و قابل اعتماد', price: 890000, image: 'https://uploadkon.ir/uploads/ab6303_26IMG-20261203-120502-785.jpg', requiresSize: false, customSizes: ['S', 'M', 'L', 'XL'] },
     { id: 'P12', cat: 'بدنسازی', subCat: 'دستکش', name: 'دستکش ورزشی و بدنسازی', specs: 'محکم و قابل اعتماد', price: 890000, image: 'https://uploadkon.ir/uploads/e27103_26IMG-20261203-120505-219.jpg', requiresSize: false, customSizes: ['S', 'M', 'L', 'XL'] },
     { id: 'P13', cat: 'بدنسازی', subCat: 'دستکش', name: 'دستکش ورزشی و بدنسازی', specs: 'محکم و قابل اعتماد', price: 890000, image: 'https://uploadkon.ir/uploads/a1ed03_26IMG-20261203-120507-876.jpg', requiresSize: false, customSizes: ['S', 'M', 'L', 'XL'] },
@@ -361,11 +362,15 @@
     { id: 'P16', cat: 'زمستونی', subCat: 'کاپشن', name: '  کاپشن نورث فیس', specs: 'نورس فیس دو پوش ضد اب، هم بادگیر هم کاپشن زیر قیمت همجا  ', price: 8350000, image: 'https://uploadkon.ir/uploads/049303_26IMG-20261203-120512-789.jpg', requiresSize: true, customColors: ['سبز روشن','سرمه ای','سبز تیره','مشکی'] },
     { id: 'P17', cat: 'بدنسازی', subCat: 'بادی بگ', name: ' بادی بگ ', specs: ' بادی بگ جا دار در رنگ بندی جذاب', price: 1980000, image: 'https://uploadkon.ir/uploads/e52503_26IMG-20261203-120514-928.jpg', requiresSize: false, customColors: [ 'ابی پاستیلی','صورتی','لیمویی','قرمز'] },
     { id: 'P18', cat: 'زمستونی', subCat: 'سویشرت', name: ' سویشرت', specs: ' سویشرت نایک', price: 5760000, image: 'https://uploadkon.ir/uploads/423103_26IMG-20261203-191119-302.jpg', requiresSize: false, customSize: ['L' , 'XL', '2XL'] },
-    { id: 'P19', cat: 'زمستونی', subCat: 'سویشرت', name: ' سویشرت', specs: ' سویشرت PORSCHE', price: 5500000, image: 'https://uploadkon.ir/uploads/4b6403_26IMG-20261203-191120-990.jpg, requiresSize: false, customSize: ['L' , 'XL', '2XL'] },
-    { id: 'P20', cat: 'زمستونی', subCat: 'سویشرت', name: ' سویشرت', specs: ' سویشرت ', price: 4200000, image: 'https://uploadkon.ir/uploads/c08b03_26IMG-20261203-191122-686.jpg, requiresSize: false, customSize: ['XL'},
-    { id: 'P11', cat: 'زمستونی', subCat: 'سویشرت', name: ' سویشرت', specs: ' سویشرت ', price: 5500000, image: 'https://uploadkon.ir/uploads/407b03_2666daa667-4776-4607-9353-78f7479403c0.jpg, requiresSize: false, customSize: ['L' , 'XL', '2XL'] },  
+    { id: 'P19', cat: 'زمستونی', subCat: 'سویشرت', name: ' سویشرت', specs: ' سویشرت PORSCHE', price: 5500000, image: 'https://uploadkon.ir/uploads/4b6403_26IMG-20261203-191120-990.jpg', requiresSize: false, customSize: ['L' , 'XL', '2XL'] },
+    { id: 'P20', cat: 'زمستونی', subCat: 'سویشرت', name: ' سویشرت', specs: ' سویشرت ', price: 4200000, image: 'https://uploadkon.ir/uploads/c08b03_26IMG-20261203-191122-686.jpg', requiresSize: false, customSize: ['XL'] },
+    { id: 'P21', cat: 'زمستونی', subCat: 'سویشرت', name: ' سویشرت', specs: ' سویشرت ', price: 5500000, image: 'https://uploadkon.ir/uploads/407b03_2666daa667-4776-4607-9353-78f7479403c0.jpg', requiresSize: false, customSize: ['L' , 'XL', '2XL'] }
   ];
- 
+  
+  // ★★★ این خط برای این بود که محصولات با سایزبندی (customSize) هم به درستی کار کنند ★★★
+  PRODUCTS.forEach(p => {
+    if (p.customSize && !p.customSizes) p.customSizes = p.customSize;
+  });
 
   const megaWrapper = document.getElementById('megaMenuWrapper');
   const mobileMenuContent = document.getElementById('mobileMenuContent');
@@ -530,7 +535,7 @@
       </div>
       `;
     }).join('');
-  }  // ← این آکولاد اصلاح شد و مشکل حل شد
+  }
 
   let currentSizeProduct = null;
   const sizeModal = document.getElementById('sizeModal');
