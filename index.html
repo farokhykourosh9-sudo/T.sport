@@ -778,6 +778,57 @@
     closeSizeModal();
   }
 
+// ===== سیستم سایز دستکش (دکمه‌ای) =====
+let currentCustomSizeProduct = null;
+let selectedCustomSize = null;
+const customSizeModal = document.getElementById('customSizeModal');
+const customSizeGrid = document.getElementById('customSizeGrid');
+
+function openCustomSizeModal(productId) {
+  currentCustomSizeProduct = PRODUCTS.find(p => p.id === productId);
+  selectedCustomSize = null;
+  customSizeGrid.innerHTML = '';
+  
+  currentCustomSizeProduct.customSizes.forEach(size => {
+    const btn = document.createElement('button');
+    btn.className = 'size-option-btn';
+    btn.textContent = size;
+    btn.onclick = () => {
+      document.querySelectorAll('.size-option-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedCustomSize = size;
+    };
+    customSizeGrid.appendChild(btn);
+  });
+
+  customSizeModal.classList.add('active'); 
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCustomSizeModal() {
+  customSizeModal.classList.remove('active'); 
+  document.body.style.overflow = ''; 
+  currentCustomSizeProduct = null;
+  selectedCustomSize = null;
+}
+customSizeModal.addEventListener('click', (e) => { if (e.target.id === 'customSizeModal') closeCustomSizeModal(); });
+
+function confirmCustomSize() {
+  if (!selectedCustomSize) {
+    showToast('⚠️ لطفاً ابتدا یک سایز را انتخاب کنید');
+    return;
+  }
+  const productId = currentCustomSizeProduct.id;
+  const size = selectedCustomSize;
+  
+  chosenSizes[productId] = size;
+  const sizeLabel = document.getElementById('size-label-' + productId);
+  if (sizeLabel) sizeLabel.innerHTML = `سایز: <span class="size-chosen">${size}</span>`;
+  
+  addToCartWithSize(productId, size);
+  closeCustomSizeModal();
+}
+
   let cart = [];
   function addToCart(id) {
     const product = PRODUCTS.find(p => p.id === id);
